@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ThaiDub.AI — 中译泰视频配音</title>
+  <meta name="description" content="一键将中文视频翻译配音成泰语，10种专业声音选择，快速触达泰国市场">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+
+  <!-- ═══════════════ Navigation ═══════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="logo-icon">🎬</div>
+        ThaiDub
+      </div>
+      <div class="nav-links">
+        <a href="#how">使用</a>
+        <a href="#pricing">定价</a>
+        <button class="nav-btn" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">
+          开始配音
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ Hero ═══════════════ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🇹🇭 专为泰国市场打造</div>
+      <h1>中译泰视频配音<br><span>一键生成</span></h1>
+      <p>
+        上传中文视频，选择声音角色 — AI 自动翻译成泰语并生成配音
+      </p>
+      <div class="hero-actions">
+        <button class="hero-btn hero-btn-primary" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">
+          🚀 开始免费配音
+        </button>
+        <button class="hero-btn hero-btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+          📖 了解原理
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">10</div>
+          <div class="hero-stat-label">泰语声音角色</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">AI</div>
+          <div class="hero-stat-label">智能翻译</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">3</div>
+          <div class="hero-stat-label">分钟完成</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ How It Works ═══════════════ -->
+  <section class="steps" id="how">
+    <div class="section-wrap">
+      <div class="steps-header">
+        <h2 class="section-title">三步完成</h2>
+        <p class="section-subtitle">无需专业技能，上传即用</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>上传视频</h3>
+          <p>上传视频文件，粘贴中文脚本</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>选择声音</h3>
+          <p>从 10 种泰语声音中挑选</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>下载成品</h3>
+          <p>AI 自动翻译配音，即时下载</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ Main App ═══════════════ -->
+  <section class="app-section" id="app">
+    <div class="section-wrap">
+
+      <div class="app-header">
+        <h2 class="section-title">开始配音</h2>
+        <p class="section-subtitle">上传 → 翻译 → 配音 → 下载</p>
+      </div>
+
+      <!-- Usage Bar -->
+      <div class="usage-bar" id="usageBar">
+        <span class="usage-label">今日剩余</span>
+        <span class="usage-count" id="usageCount">—</span>
+        <button class="upgrade-link" onclick="showUpgradeModal()">升级套餐 →</button>
+      </div>
+
+      <!-- Error message -->
+      <div class="error-msg" id="errorMsg"></div>
+
+      <!-- Upload Area -->
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon-wrap">📁</div>
+        <h3>拖拽视频到此处</h3>
+        <p>或点击选择文件</p>
+        <p class="hint">MP4 · MOV · AVI · 最大 200MB</p>
+        <input type="file" id="fileInput" accept="video/*" style="display:none">
+        <div class="uploaded-file" id="uploadedFile">
+          <span class="file-icon">🎬</span>
+          <div class="file-info">
+            <div class="file-name" id="fileName"></div>
+            <div class="file-size" id="fileSize"></div>
+          </div>
+          <button class="file-remove" onclick="removeFile()">✕</button>
+        </div>
+      </div>
+
+      <!-- Script + Translation (side by side) -->
+      <div class="form-grid">
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="card-icon blue">📝</div>
+            <h3>中文脚本</h3>
+          </div>
+          <textarea id="scriptInput" placeholder="粘贴中文脚本或字幕文本...
+
+例如：
+欢迎来到我们的商店。
+今天有很多优惠活动。
+所有商品全部五折。"></textarea>
+          <div class="char-count" id="charCount">0 / 5000</div>
+        </div>
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <div class="card-icon purple">🔊</div>
+            <h3>泰语翻译预览</h3>
+          </div>
+          <textarea id="translationPreview" placeholder="翻译后的泰语文本将显示在这里..." readonly></textarea>
+        </div>
+      </div>
+
+      <!-- Voice Selection -->
+      <div class="voice-section ios-card">
+        <div class="ios-card-header">
+          <div class="card-icon orange">🎤</div>
+          <h3>选择声音角色</h3>
+        </div>
+
+        <!-- iOS Segmented Control -->
+        <div class="segmented-control" id="voiceTabs">
+          <button class="seg-item active" data-tier="all">全部</button>
+          <button class="seg-item" data-tier="free">免费</button>
+          <button class="seg-item" data-tier="pro">Pro</button>
+          <button class="seg-item" data-tier="business">Business</button>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Process -->
+      <div class="process-area">
+        <button class="process-btn" id="processBtn" disabled onclick="startDubbing()">
+          🎬 开始配音
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section" id="progressSection">
+        <div class="progress-header">
+          <span class="progress-title" id="progressTitle">准备中</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-step" id="progressStep">正在准备...</div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-section" id="resultSection">
+        <div class="result-header">
+          <div class="success-icon">✓</div>
+          <div>
+            <div class="result-title">配音完成</div>
+            <div class="result-subtitle" id="resultFileName"></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="result-btn result-btn-download" onclick="downloadVideo()">
+            ⬇️ 下载视频
+          </button>
+          <button class="result-btn result-btn-retry" onclick="resetForm()">
+            🔄 重新开始
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ Pricing ═══════════════ -->
+  <section class="pricing" id="pricing">
+    <div class="section-wrap">
+      <div class="pricing-header">
+        <h2 class="section-title">灵活定价</h2>
+        <p class="section-subtitle">从体验尝试到企业使用，都有一款适合你</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card">
+          <div class="pricing-name">免费</div>
+          <div class="pricing-price">¥0</div>
+          <div class="pricing-desc">适合尝试体验</div>
+          <ul class="pricing-features">
+            <li>每日 2 次配音机会</li>
+            <li>2 种基础声音</li>
+            <li>单视频最长 5 分钟</li>
+            <li class="missing">无水印</li>
+            <li class="missing">高级声音角色</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-secondary" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">
+            免费开始
+          </button>
+        </div>
+        <!-- Pro -->
+        <div class="pricing-card featured">
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">¥49 <span>/月</span></div>
+          <div class="pricing-desc">适合内容创作者</div>
+          <ul class="pricing-features">
+            <li>无限次配音</li>
+            <li>7 种专业声音</li>
+            <li>单视频最长 30 分钟</li>
+            <li>无水印</li>
+            <li class="missing">API 访问</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-primary" onclick="showUpgradeModal()">
+            订阅 Pro
+          </button>
+        </div>
+        <!-- Business -->
+        <div class="pricing-card">
+          <div class="pricing-name">Business</div>
+          <div class="pricing-price">¥199 <span>/月</span></div>
+          <div class="pricing-desc">适合企业团队</div>
+          <ul class="pricing-features">
+            <li>无限次配音</li>
+            <li>全部 10 种声音</li>
+            <li>单视频最长 60 分钟</li>
+            <li>无水印</li>
+            <li>API 访问 + 优先处理</li>
+          </ul>
+          <button class="pricing-btn pricing-btn-secondary" onclick="showUpgradeModal()">
+            联系商务
+          </button>
+        </div>
+      </div>
+      <p class="pricing-note">按次付费 ¥5/次 · 无需订阅</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ Footer ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#how">使用指南</a>
+        <a href="#pricing">定价</a>
+        <a href="#" onclick="showUpgradeModal()">联系我们</a>
+      </div>
+      <div class="footer-copy">
+        © 2025 ThaiDub.AI — 中译泰视频配音平台
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ iOS Bottom Sheet ═══════════════ -->
+  <div class="modal-overlay" id="upgradeModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3>升级套餐</h3>
+      <p>
+        升级到 Pro 或 Business 套餐，解锁无限次配音、无水印和全部声音角色。
+      </p>
+      <p style="font-size:var(--footnote);color:var(--tertiary-label)">
+        支付系统即将上线，敬请期待！目前您可以继续使用免费套餐。
+      </p>
+      <div class="modal-actions">
+        <button class="modal-btn-secondary" onclick="closeUpgradeModal()">关闭</button>
+        <button class="modal-btn-primary" onclick="closeUpgradeModal()">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ JS ═══════════════ -->
+  <script src="js/app.js"></script>
+</body>
+</html>
